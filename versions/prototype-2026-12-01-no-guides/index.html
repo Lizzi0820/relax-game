@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eeeee8">
+  <meta name="description" content="在中式老巷修理铺里，亲手修好一台旧收音机。">
+  <title>修好一台旧收音机｜中式记忆修理铺</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app" id="app" data-phase="dust">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-seal" aria-hidden="true">修</span>
+        <div>
+          <p>利民家电维修</p>
+          <span>1994 · 城南老巷</span>
+        </div>
+      </div>
+      <button class="sound-toggle icon-button" id="sound-toggle" type="button" aria-label="关闭声音" aria-pressed="false">
+        <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+        <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m17 9 5 5m0-5-5 5"/></svg>
+      </button>
+    </header>
+
+    <section class="game" aria-label="修复旧收音机">
+      <div class="scene" id="scene">
+        <div class="shop-sign" aria-hidden="true"><strong>利民家电维修</strong><span>收录机 · 电视机 · 电风扇</span></div>
+        <div class="calendar" aria-hidden="true"><span>1994 年</span><strong>6</strong><small>六月 · 夏</small></div>
+        <div class="window-light" aria-hidden="true"></div>
+        <div class="table-grain" aria-hidden="true"></div>
+
+        <div class="radio-wrap" id="radio-wrap">
+          <svg class="radio-art" id="radio-art" viewBox="0 0 840 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一台等待修复的深色木壳老收音机">
+            <defs>
+              <linearGradient id="bodyPaint" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#896347"/><stop offset=".5" stop-color="#5c3e2d"/><stop offset="1" stop-color="#35281f"/></linearGradient>
+              <linearGradient id="frontPaint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9b88f"/><stop offset="1" stop-color="#8b7657"/></linearGradient>
+              <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#62583e"/><stop offset="1" stop-color="#24251e"/></linearGradient>
+              <radialGradient id="lampGlow"><stop stop-color="#ffd997" stop-opacity=".9"/><stop offset="1" stop-color="#ffd997" stop-opacity="0"/></radialGradient>
+              <pattern id="speakerLines" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#5d5543"/><path d="M0 2h12M0 8h12" stroke="#b2a27d" stroke-width="2" opacity=".64"/><path d="M3 0v12M9 0v12" stroke="#3f3b30" stroke-width="1.5" opacity=".72"/></pattern>
+              <pattern id="woodGrain" width="90" height="36" patternUnits="userSpaceOnUse"><path d="M-8 9C15 0 38 19 98 5M-5 24C22 12 52 34 96 19M8 33c24-13 46-5 74-12" fill="none" stroke="#d0a373" stroke-width="2" opacity=".35"/><path d="M0 15c28-12 56 12 90-2" fill="none" stroke="#241b16" stroke-width="1" opacity=".42"/></pattern>
+              <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="15" flood-color="#2e2016" flood-opacity=".28"/></filter>
+            </defs>
+            <ellipse cx="420" cy="456" rx="310" ry="27" fill="#3c281b" opacity=".19"/>
+            <path d="M205 127 122 35" stroke="#655d4e" stroke-width="8" stroke-linecap="round"/>
+            <path d="m121 35 8-14" stroke="#9a8f76" stroke-width="5" stroke-linecap="round"/>
+            <g filter="url(#softShadow)">
+              <rect x="79" y="113" width="682" height="333" rx="43" fill="#31271f"/>
+              <rect x="87" y="104" width="666" height="329" rx="39" fill="url(#bodyPaint)" stroke="#36291f" stroke-width="5"/>
+              <rect x="92" y="109" width="656" height="317" rx="34" fill="url(#woodGrain)" opacity=".48"/>
+              <path d="M110 131c0-8 7-14 15-14h586" stroke="#d0ad82" stroke-width="4" opacity=".32" stroke-linecap="round"/>
+              <rect x="119" y="144" width="602" height="250" rx="25" fill="url(#frontPaint)" stroke="#4b3828" stroke-width="7"/>
+              <rect x="145" y="178" width="360" height="182" rx="17" fill="url(#speakerLines)" stroke="#40352a" stroke-width="9"/>
+              <rect x="157" y="190" width="336" height="158" rx="11" fill="none" stroke="#d2bf92" stroke-width="2" opacity=".55"/>
+              <path d="M166 206h318M166 330h318" stroke="#e1d2ab" stroke-width="2" opacity=".24"/>
+              <rect x="539" y="176" width="153" height="91" rx="12" fill="url(#glass)" stroke="#66573d" stroke-width="5"/>
+              <path d="M555 241h121" stroke="#c7b685" stroke-width="2"/>
+              <g stroke="#e0cfa2" stroke-width="2" opacity=".86">
+                <path d="M557 230v10m17-7v7m18-13v13m18-7v7m18-13v13m18-7v7m18-13v13m18-7v7"/>
+              </g>
+              <g fill="#eee0b4" font-family="Georgia,serif" font-size="12" text-anchor="middle"><text x="557" y="220">76</text><text x="594" y="220">83</text><text x="632" y="220">90</text><text x="673" y="220">108</text></g>
+              <g id="tuning-needle"><path d="M556 183v61" stroke="#d47754" stroke-width="3"/><circle cx="556" cy="246" r="3" fill="#f0b16f"/></g>
+              <text x="615" y="289" fill="#4d3e2b" font-size="16" font-weight="700" letter-spacing="5" text-anchor="middle" font-family="Songti SC,STSong,serif">岁月牌</text>
+              <text x="615" y="310" fill="#65543d" font-size="9" letter-spacing="2" text-anchor="middle" font-family="Georgia,serif">MODEL 601 · RADIO</text>
+              <circle cx="571" cy="344" r="10" fill="#6b5738" stroke="#e1cf9f" stroke-width="3"/>
+              <circle id="power-glow" cx="571" cy="344" r="54" fill="url(#lampGlow)" opacity="0"/>
+              <circle id="power-lamp" cx="571" cy="344" r="6" fill="#71634b"/>
+              <circle cx="650" cy="345" r="48" fill="#695c49" stroke="#d0bc92" stroke-width="4"/>
+              <circle cx="650" cy="345" r="37" fill="#3b3027" stroke="#79664e" stroke-width="3"/>
+              <circle cx="650" cy="345" r="24" fill="#241e1a"/>
+              <path d="M128 420v20m584-20v20" stroke="#332a21" stroke-width="24" stroke-linecap="round"/>
+              <path d="M112 153c16-20 33-25 53-28" stroke="#e0c29a" stroke-width="4" opacity=".2" stroke-linecap="round"/>
+              <g fill="#d0b88b" opacity=".4"><circle cx="105" cy="381" r="3"/><circle cx="735" cy="375" r="2"/><circle cx="530" cy="414" r="2"/></g>
+            </g>
+          </svg>
+          <canvas class="cleaning-canvas" id="cleaning-canvas" aria-hidden="true"></canvas>
+          <div class="knob-target" id="knob-target" aria-hidden="true"></div>
+          <button class="knob" id="knob" type="button" aria-label="旋钮：拖到收音机底座" hidden>
+            <span class="knob-ridge"></span><span class="knob-mark"></span>
+          </button>
+          <div class="cloth" id="cloth" aria-hidden="true"><span></span></div>
+          <div class="finish-sheen" id="finish-sheen" aria-hidden="true"></div>
+        </div>
+
+        <div class="repair-note" aria-hidden="true"><span>利民维修登记</span><p>故障：无声<br>托付：想再听一次</p><small>1994.6.18</small></div>
+        <div class="program-caption" id="program-caption" aria-live="polite"><span></span>正在播放 · 巷里的晚风</div>
+      </div>
+    </section>
+    <div class="sr-only" id="announcer" aria-live="polite"></div>
+  </main>
+
+  <dialog class="story-dialog" id="story-dialog" aria-labelledby="story-title">
+    <div class="story-inner">
+      <p class="completion-kicker"><span></span> 利民维修 · 修复完成</p>
+      <h2 id="story-title">它又开口了。</h2>
+      <p class="completion-copy">灰尘落下，旧日的声音重新亮起。</p>
+      <div class="comparison" aria-label="修复前后对比">
+        <figure><div class="mini-radio before" id="before-radio"></div><figcaption>修复前</figcaption></figure>
+        <div class="compare-arrow" aria-hidden="true">→</div>
+        <figure><div class="mini-radio after" id="after-radio"></div><figcaption>修复后</figcaption></figure>
+      </div>
+      <article class="object-story">
+        <span class="story-label">物件故事 · 1994 年夏</span>
+        <p>这台收音机曾摆在巷口裁缝铺的窗边。午后，踩缝纫机的嗒嗒声伴着广播，街坊路过总会停下听两句。后来铺子关了，它也被收进纸箱。今天，那个有歌声的午后，又回来了。</p>
+      </article>
+      <div class="story-actions">
+        <button class="primary-button" id="replay-button" type="button">再修一次</button>
+        <button class="text-button" id="listen-button" type="button">再听一会儿</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./game.mjs"></script>
+</body>
+</html>
