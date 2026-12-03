@@ -18,7 +18,7 @@ export function createGameState() {
   };
 }
 
-export function advanceCleaning(state, erasedFraction) {
+export function advanceCleaning(state, erasedFraction, nextPhases = {}) {
   if (state.phase !== 'dust' && state.phase !== 'rust') return state;
 
   const key = state.phase;
@@ -28,13 +28,25 @@ export function advanceCleaning(state, erasedFraction) {
 
   if (nextProgress < CLEAN_THRESHOLD) return next;
   next[key] = 1;
-  next.phase = key === 'dust' ? 'rust' : 'install';
+  next.phase = key === 'dust' ? (nextPhases.dust || 'rust') : (nextPhases.rust || 'install');
   return next;
 }
 
-export function installKnob(state, distance, radius = 72) {
+export function installKnob(state, distance, radius = 72, nextPhase = 'tune') {
   if (state.phase !== 'install' || distance > radius) return state;
-  return { ...state, installed: true, phase: 'tune' };
+  return { ...state, installed: true, phase: nextPhase };
+}
+
+export function advanceWind(state, turns, target = 2) {
+  if (state.phase !== 'wind') return state;
+  const wound = Math.max(state.wound || 0, turns);
+  if (wound < target) return { ...state, wound };
+  return { ...state, wound, phase: 'install' };
+}
+
+export function pressSwitch(state) {
+  if (state.phase !== 'press') return state;
+  return { ...state, pressed: true, phase: 'complete' };
 }
 
 export function setFrequency(state, value) {
@@ -46,12 +58,15 @@ export function tuningClarity(frequency, target = TUNE_TARGET) {
   return clamp(1 - Math.abs(frequency - target) / 0.24);
 }
 
-export function updateTuning(state, elapsedMs) {
+export function updateTuning(state, elapsedMs, config = {}) {
   if (state.phase !== 'tune') return state;
-  const clearEnough = Math.abs(state.frequency - TUNE_TARGET) <= TUNE_TOLERANCE;
+  const target = config.target ?? TUNE_TARGET;
+  const tolerance = config.tolerance ?? TUNE_TOLERANCE;
+  const dwell = config.dwell ?? TUNE_DWELL_MS;
+  const clearEnough = Math.abs(state.frequency - target) <= tolerance;
   if (!clearEnough) return { ...state, tunedFor: 0 };
 
   const tunedFor = state.tunedFor + Math.max(0, elapsedMs);
-  if (tunedFor < TUNE_DWELL_MS) return { ...state, tunedFor };
+  if (tunedFor < dwell) return { ...state, tunedFor };
   return { ...state, tunedFor, phase: 'complete' };
 }
