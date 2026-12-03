@@ -127,6 +127,23 @@ export class RepairAudio {
     source.onended = () => { source.disconnect(); filter.disconnect(); envelope.disconnect(); };
   }
 
+  detail(kind = 'dust') {
+    if (!this.context || this.context.state !== 'running' || this.muted) return;
+    const now = this.context.currentTime;
+    const oscillator = this.context.createOscillator();
+    const envelope = this.context.createGain();
+    oscillator.type = 'triangle';
+    oscillator.frequency.setValueAtTime(kind === 'rust' ? 520 : 760, now);
+    oscillator.frequency.exponentialRampToValueAtTime(kind === 'rust' ? 390 : 620, now + 0.09);
+    envelope.gain.setValueAtTime(0.0001, now);
+    envelope.gain.exponentialRampToValueAtTime(kind === 'rust' ? 0.038 : 0.026, now + 0.012);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+    oscillator.connect(envelope).connect(this.master);
+    oscillator.start(now);
+    oscillator.stop(now + 0.13);
+    oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
+  }
+
   install() {
     if (!this.context || this.context.state !== 'running' || this.muted) return;
     const now = this.context.currentTime;
